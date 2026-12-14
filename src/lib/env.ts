@@ -17,6 +17,8 @@ const schema = z.object({
   CRON_SECRET: z.string().default(""),
   /** Shared secret the Alexa skill sends as `Authorization: Bearer …`. Blank → /api/alexa/* disabled. */
   ALEXA_API_KEY: z.string().default(""),
+  /** Alexa skill ID (amzn1.ask.skill.…). Set → /api/alexa/skill answers only that skill. */
+  ALEXA_SKILL_ID: z.string().default(""),
 
   RESEND_API_KEY: z.string().default(""),
   EMAIL_FROM: z.string().default("onboarding@resend.dev"),
