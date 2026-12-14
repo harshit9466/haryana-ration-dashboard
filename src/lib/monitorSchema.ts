@@ -21,6 +21,16 @@ export const settingsInput = z.object({
 });
 export type SettingsInput = z.infer<typeof settingsInput>;
 
+/**
+ * Spoken nicknames for the Alexa skill. Optional on purpose: a request that
+ * doesn't send `aliases` (e.g. an ON/OFF toggle from an older page) keeps the
+ * saved ones instead of wiping them.
+ */
+const aliasList = z
+  .array(z.string().trim().min(2, "nickname is too short").max(40))
+  .max(5, "at most 5 nicknames per shop")
+  .transform((arr) => [...new Set(arr.filter(Boolean))]);
+
 /** One monitored shop. Used for both single edit and bulk add. */
 export const monitorConfigInput = z.object({
   fpsId: z
@@ -36,6 +46,7 @@ export const monitorConfigInput = z.object({
   pollEnabled: z.boolean().default(true),
   /** Empty → this shop is in the global report. Non-empty → its own times. */
   reportTimes: timeList.default([]),
+  aliases: aliasList.optional(),
 });
 export type MonitorConfigInput = z.infer<typeof monitorConfigInput>;
 
