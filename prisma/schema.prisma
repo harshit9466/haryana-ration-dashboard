@@ -36,6 +36,9 @@ model MonitorConfig {
   /// Per-shop override. If non-empty, this shop is excluded from the global
   /// report and gets its own email at these IST "HH:mm" times instead.
   reportTimes String[] @default([])
+  /// Spoken nicknames for the Alexa skill ("Ramesh wali", "mandir wali").
+  /// Unique across shops after normalisation (checked in the admin route).
+  aliases     String[] @default([])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

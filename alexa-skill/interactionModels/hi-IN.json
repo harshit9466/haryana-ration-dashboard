@@ -1,0 +1,113 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "राशन दुकान",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AllShopsStatusIntent",
+          "slots": [],
+          "samples": [
+            "आज कौन सी राशन की दुकान खुली है",
+            "आज कौन सी दुकान खुली है",
+            "आज कौन कौन सी दुकान खुली है",
+            "कौन सी दुकानें खुली हैं",
+            "कौन सी राशन की दुकानें खुली हैं",
+            "आज किसने राशन दिया",
+            "आज किस ने राशन दिया",
+            "आज राशन किसने दिया",
+            "आज किस दुकान ने राशन दिया",
+            "आज राशन कहाँ मिल रहा है",
+            "आज राशन बंटा क्या",
+            "सब दुकानों का status बताओ",
+            "सारी दुकानों का status बताओ",
+            "सब दुकानों का हाल बताओ",
+            "आज का status बताओ",
+            "आज का हाल बताओ",
+            "status बताओ",
+            "दुकानों का status"
+          ]
+        },
+        {
+          "name": "ShopStatusIntent",
+          "slots": [
+            {
+              "name": "shop",
+              "type": "SHOP_NAME"
+            }
+          ],
+          "samples": [
+            "{shop} खुली है क्या",
+            "{shop} आज खुली है क्या",
+            "{shop} दुकान खुली है क्या",
+            "{shop} की दुकान खुली है क्या",
+            "{shop} वाली दुकान खुली है क्या",
+            "क्या {shop} खुली है",
+            "{shop} का status बताओ",
+            "{shop} की दुकान का status बताओ",
+            "{shop} का हाल बताओ",
+            "{shop} ने आज क्या दिया",
+            "{shop} ने आज राशन दिया क्या",
+            "{shop} पर आज कितने लोग आए",
+            "{shop} में आज कितने लोग आए",
+            "{shop} कब खुली",
+            "{shop} के बारे में बताओ",
+            "{shop}",
+            "{shop} वाली"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "SHOP_NAME",
+          "values": [
+            {
+              "name": {
+                "value": "रमेश वाली",
+                "synonyms": [
+                  "रमेश",
+                  "रमेश की दुकान"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "मंदिर वाली",
+                "synonyms": [
+                  "मंदिर के पास वाली"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "बस अड्डे वाली",
+                "synonyms": [
+                  "बस स्टैंड वाली"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

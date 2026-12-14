@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Prisma-generated client — not our code.
     "src/generated/**",
+    // Alexa-hosted skill Lambda (CommonJS, deployed from the Alexa console).
+    "alexa-skill/**",
   ]),
 ]);
 

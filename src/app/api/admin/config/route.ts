@@ -4,6 +4,7 @@ import { ok, fail, failFromError } from "@/lib/http";
 import { readJson } from "@/lib/params";
 import { monitorConfigInput, bulkAddInput } from "@/lib/monitorSchema";
 import { istDateKey } from "@/lib/normalize";
+import { findAliasConflict } from "@/lib/alexa/shopMatcher";
 
 /** GET /api/admin/config — all monitored shops + today's monitor state + today's sent reports. */
 export async function GET() {
@@ -49,7 +50,8 @@ export async function GET() {
 /**
  * POST /api/admin/config
  *  - { shops: [{fpsId, label}, ...], distCode? }        → bulk add
- *  - { fpsId, label, pollEnabled?, reportTimes? }        → single upsert (edit)
+ *  - { fpsId, label, pollEnabled?, reportTimes?, aliases? } → single upsert (edit)
+ *    `aliases` left out → saved nicknames are kept.
  */
 export async function POST(req: Request) {
   const body = await readJson(req);
@@ -85,6 +87,20 @@ export async function POST(req: Request) {
   }
   const d = parsed.data;
   try {
+    if (d.aliases && d.aliases.length > 0) {
+      const others = await prisma.monitorConfig.findMany({
+        where: { fpsId: { not: d.fpsId } },
+        select: { fpsId: true, label: true, aliases: true },
+      });
+      const conflict = findAliasConflict(d.aliases, others);
+      if (conflict) {
+        const owner = others.find((o) => o.fpsId === conflict.fpsId);
+        return fail(
+          `"${conflict.alias}" sounds the same as a nickname of ${owner?.label || conflict.fpsId}`,
+          409,
+        );
+      }
+    }
     const saved = await prisma.monitorConfig.upsert({
       where: { fpsId: d.fpsId },
       create: d,
@@ -93,6 +109,7 @@ export async function POST(req: Request) {
         distCode: d.distCode,
         pollEnabled: d.pollEnabled,
         reportTimes: d.reportTimes,
+        ...(d.aliases !== undefined ? { aliases: d.aliases } : {}),
       },
     });
     return ok(saved);

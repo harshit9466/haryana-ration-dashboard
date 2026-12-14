@@ -1,0 +1,112 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "ration shop",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AllShopsStatusIntent",
+          "slots": [],
+          "samples": [
+            "which ration shops are open today",
+            "which shops are open today",
+            "which shop is open today",
+            "which ration shop is open",
+            "who gave ration today",
+            "who distributed ration today",
+            "where is ration being given today",
+            "give me the status of all shops",
+            "status of all shops",
+            "today's status",
+            "what's the status today",
+            "aaj kaun si dukaan khuli hai",
+            "aaj konsi rashan ki dukaan khuli hai",
+            "aaj konsi dukan khuli hai",
+            "aaj kisne rashan diya",
+            "aaj rashan kisne diya",
+            "sab dukaano ka status batao",
+            "status batao"
+          ]
+        },
+        {
+          "name": "ShopStatusIntent",
+          "slots": [
+            {
+              "name": "shop",
+              "type": "SHOP_NAME"
+            }
+          ],
+          "samples": [
+            "is {shop} open today",
+            "is {shop} open",
+            "is {shop} shop open",
+            "status of {shop}",
+            "what is the status of {shop}",
+            "what did {shop} give today",
+            "how many people came to {shop}",
+            "when did {shop} open",
+            "tell me about {shop}",
+            "{shop} khuli hai kya",
+            "{shop} dukaan khuli hai kya",
+            "{shop} ki dukaan khuli hai kya",
+            "{shop} ka status batao",
+            "{shop} ne aaj kya diya",
+            "{shop} pe aaj kitne log aaye",
+            "{shop}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "SHOP_NAME",
+          "values": [
+            {
+              "name": {
+                "value": "Ramesh wali",
+                "synonyms": [
+                  "Ramesh",
+                  "Ramesh ki dukaan"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "mandir wali",
+                "synonyms": [
+                  "mandir ke paas wali"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "bus adda wali",
+                "synonyms": [
+                  "bus stand wali"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
