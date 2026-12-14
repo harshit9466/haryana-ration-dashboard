@@ -8,7 +8,8 @@ import type { NextRequest } from "next/server";
  * - ADMIN_PASSWORD **blank/unset → site fully open** (current state). Set the env
  *   var on Railway later → auth on, no code change needed.
  * - `/api/cron/poll`, `/api/alexa/*` and `/api/health` are always exempt (see
- *   config.matcher) — the first two check their own Bearer secret.
+ *   config.matcher) — `/api/cron/poll` and `/api/alexa/status` check their own Bearer secret,
+ *   `/api/alexa/skill` checks Amazon's request signature.
  */
 export function proxy(request: NextRequest) {
   const password = process.env.ADMIN_PASSWORD ?? "";
