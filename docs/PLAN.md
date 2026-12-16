@@ -144,7 +144,8 @@ Dashboard me dikhayenge: **Commodity · Unit · Opening (ob) · Received · Issu
   "monthname": "August", "year": 2026,
   "dateWiseList": [
     {
-      "date": "06-08-2026",
+      "date": null,                       // ab hamesha null — din `transdate` me aata hai
+      "transdate": "06-08-2026",
       "avilcards": "144",                 // us din serve hue cards
       "commoditylist": [
         { "comm_short": "Wheat", "comm_id": 1,

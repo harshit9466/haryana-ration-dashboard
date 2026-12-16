@@ -105,7 +105,8 @@ export type RawDateWiseCommodity = {
 };
 
 export type RawDateWiseDay = {
-  date?: string;
+  date?: string | null; // now always null from the govt API — see transdate
+  transdate?: string; // "DD-MM-YYYY"
   avilcards?: string;
   commoditylist?: RawDateWiseCommodity[];
 };

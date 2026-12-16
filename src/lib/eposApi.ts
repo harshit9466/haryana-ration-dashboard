@@ -161,9 +161,12 @@ export async function getDateWiseTransactions(
       })
       .filter((c) => c.commodity);
 
+    // The govt moved the day from `date` (now null) to `transdate`.
+    const date = str(d.transdate) || str(d.date);
+
     return {
-      date: str(d.date),
-      isoDate: eposDateToIso(d.date),
+      date,
+      isoDate: eposDateToIso(date),
       cards: num(d.avilcards),
       commodities,
       totalQty: commodities.reduce((sum, c) => sum + c.qty, 0),
