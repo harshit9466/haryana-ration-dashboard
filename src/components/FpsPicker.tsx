@@ -53,7 +53,7 @@ export function FpsPicker({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-left text-sm"
+        className="flex w-full items-center justify-between rounded-md border border-input-border bg-input px-3 py-2 text-left text-sm"
       >
         <span className={selected ? "" : "text-muted"}>
           {selected

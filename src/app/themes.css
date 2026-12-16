@@ -1,0 +1,106 @@
+/*
+ * The colour themes, and the only place a colour is written. globals.css maps these tokens to Tailwind names and
+ * src/lib/theme.ts puts the chosen id on <html>. test/themes.test.mjs checks the contrast of every theme.
+ * --image-backdrop stays white everywhere: it sits behind the govt captcha image, which is drawn for white.
+ */
+
+/* Before the theme script has run, and the Light theme itself. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f4f7;
+  --surface: #ffffff;
+  --input: #f8f7fa;
+  --foreground: #211f26;
+  --muted: #5d5b68;
+  --border: #e4e2ea;
+  --input-border: #cac8d2;
+  --accent: #4b49c2;
+  --accent-fill: #4b49c2;
+  --success: #08672f;
+  --warning: #9a470a;
+  --danger: #b10f15;
+  --danger-fill: #b10f15;
+  --on-fill: #ffffff;
+  --image-backdrop: #ffffff;
+}
+
+/* True black, for OLED screens. */
+[data-theme="black"] {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #0f0f11;
+  --input: #141417;
+  --foreground: #e8e8ec;
+  --muted: #949496;
+  --border: #222227;
+  --input-border: #34343c;
+  --accent: #96a2fc;
+  --accent-fill: #636cc1;
+  --success: #7ccd8e;
+  --warning: #f2c777;
+  --danger: #ed7473;
+  --danger-fill: #c14d4f;
+  --on-fill: #ffffff;
+  --image-backdrop: #ffffff;
+}
+
+/* Neutral dark grey, no colour cast. */
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --background: #141414;
+  --surface: #1c1c1c;
+  --input: #222222;
+  --foreground: #e3e3e3;
+  --muted: #a2a2a1;
+  --border: #2c2c2c;
+  --input-border: #3b3b3b;
+  --accent: #96a2fc;
+  --accent-fill: #636cc1;
+  --success: #7ccd8e;
+  --warning: #f2c777;
+  --danger: #fb807f;
+  --danger-fill: #c14c4f;
+  --on-fill: #ffffff;
+  --image-backdrop: #ffffff;
+}
+
+/* A softer light with less glare: grey page, no pure white. */
+[data-theme="dim"] {
+  color-scheme: light;
+  --background: #d9dade;
+  --surface: #e6e7ea;
+  --input: #e0e1e5;
+  --foreground: #1d1f25;
+  --muted: #444752;
+  --border: #c6c8ce;
+  --input-border: #a3a6af;
+  --accent: #3b39a8;
+  --accent-fill: #4341ad;
+  --success: #05532a;
+  --warning: #743503;
+  --danger: #8f080e;
+  --danger-fill: #a40d13;
+  --on-fill: #ffffff;
+  --image-backdrop: #ffffff;
+}
+
+/* A yellowish paper light, warm and low in blue. */
+[data-theme="warm"] {
+  color-scheme: light;
+  --background: #f0e7d0;
+  --surface: #faf4e2;
+  --input: #f6efdb;
+  --foreground: #2e281b;
+  --muted: #5a523a;
+  --border: #ded3b4;
+  --input-border: #bcae88;
+  --accent: #1a5787;
+  --accent-fill: #1f6397;
+  --success: #365200;
+  --warning: #7a4100;
+  --danger: #9c1f1b;
+  --danger-fill: #ab2622;
+  --on-fill: #ffffff;
+  --image-backdrop: #ffffff;
+}

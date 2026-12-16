@@ -102,7 +102,7 @@ function TimeListEditor({
       {value.map((t, i) => (
         <span
           key={i}
-          className="flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1"
+          className="flex items-center gap-1 rounded-md border border-input-border bg-input px-2 py-1"
         >
           <input
             type="time"
@@ -185,7 +185,7 @@ function SettingsCard({
           <input
             value={emails}
             onChange={(e) => setEmails(e.target.value)}
-            className="w-full max-w-md rounded-md border border-border bg-background px-3 py-2"
+            className="w-full max-w-md rounded-md border border-input-border bg-input px-3 py-2"
           />
         </label>
 
@@ -200,13 +200,13 @@ function SettingsCard({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-md bg-accent-fill px-4 py-2 text-sm font-medium text-on-fill disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save settings"}
         </button>
         {msg && (
           <span
-            className={`ml-3 text-sm ${msg.ok ? "text-accent" : "text-red-600"}`}
+            className={`ml-3 text-sm ${msg.ok ? "text-success" : "text-danger"}`}
           >
             {msg.text}
           </span>
@@ -302,7 +302,7 @@ function ShopRow({
             type="button"
             onClick={remove}
             disabled={busy}
-            className="rounded-md border border-border px-2 py-1 text-xs text-red-600"
+            className="rounded-md border border-border px-2 py-1 text-xs text-danger"
           >
             Delete
           </button>
@@ -323,7 +323,7 @@ function ShopRow({
               await patch({ reportTimes: times });
               setEditing(false);
             }}
-            className="mt-3 rounded-md bg-accent px-3 py-2 text-xs font-medium text-white disabled:opacity-50"
+            className="mt-3 rounded-md bg-accent-fill px-3 py-2 text-xs font-medium text-on-fill disabled:opacity-50"
           >
             Save
           </button>
@@ -385,7 +385,7 @@ function AddShops({
         type="button"
         onClick={add}
         disabled={picked.length === 0 || saving}
-        className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="rounded-md bg-accent-fill px-4 py-2 text-sm font-medium text-on-fill disabled:opacity-50"
       >
         {saving
           ? "Adding…"
@@ -393,7 +393,7 @@ function AddShops({
       </button>
       {msg && (
         <span
-          className={`ml-3 text-sm ${msg.ok ? "text-accent" : "text-red-600"}`}
+          className={`ml-3 text-sm ${msg.ok ? "text-success" : "text-danger"}`}
         >
           {msg.text}
         </span>
@@ -486,7 +486,7 @@ function TestEmail({ defaultEmail }: { defaultEmail: string }) {
       <input
         value={email}
         onChange={(e) => setTyped(e.target.value)}
-        className="rounded-md border border-border bg-background px-3 py-2"
+        className="rounded-md border border-input-border bg-input px-3 py-2"
       />
       <button
         type="button"
@@ -497,7 +497,7 @@ function TestEmail({ defaultEmail }: { defaultEmail: string }) {
         {sending ? "Sending…" : "Send test"}
       </button>
       {state && (
-        <span className={state.ok ? "text-accent" : "text-red-600"}>
+        <span className={state.ok ? "text-success" : "text-danger"}>
           {state.text}
         </span>
       )}

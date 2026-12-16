@@ -61,7 +61,7 @@ export function Dashboard() {
               new Date().getFullYear(),
             )}
             onChange={(e) => setMonthInput(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-input-border bg-input px-3 py-2 text-sm"
           />
         </div>
         <span className="text-xs text-muted">

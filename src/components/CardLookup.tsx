@@ -76,7 +76,7 @@ export function CardLookup({ initialRc = "" }: { initialRc?: string }) {
             onChange={(e) => setTypedSrcNo(e.target.value.replace(/\D/g, ""))}
             inputMode="numeric"
             placeholder="12-digit card number"
-            className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono"
+            className="w-full rounded-md border border-input-border bg-input px-3 py-2 font-mono"
           />
         </label>
 
@@ -90,7 +90,7 @@ export function CardLookup({ initialRc = "" }: { initialRc?: string }) {
               new Date().getFullYear(),
             )}
             onChange={(e) => setMonthInput(e.target.value)}
-            className="w-full rounded-md border border-border bg-background px-3 py-2"
+            className="w-full rounded-md border border-input-border bg-input px-3 py-2"
           />
         </label>
 
@@ -106,10 +106,10 @@ export function CardLookup({ initialRc = "" }: { initialRc?: string }) {
               <img
                 src={captcha.data.imageDataUri}
                 alt="captcha"
-                className="h-10 rounded border border-border bg-white"
+                className="h-10 rounded border border-border bg-image-backdrop"
               />
             ) : (
-              <span className="text-xs text-red-600">
+              <span className="text-xs text-danger">
                 captcha failed to load
               </span>
             )}
@@ -128,7 +128,7 @@ export function CardLookup({ initialRc = "" }: { initialRc?: string }) {
               onChange={(e) => setCaptchaText(e.target.value)}
               placeholder="type what you see"
               autoFocus={Boolean(initialRc)}
-              className="rounded-md border border-border bg-background px-3 py-2"
+              className="rounded-md border border-input-border bg-input px-3 py-2"
             />
           </div>
         </div>
@@ -137,7 +137,7 @@ export function CardLookup({ initialRc = "" }: { initialRc?: string }) {
           <button
             type="submit"
             disabled={submitting || !srcNo || !captchaText}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className="rounded-md bg-accent-fill px-4 py-2 text-sm font-medium text-on-fill disabled:opacity-50"
           >
             {submitting ? "Looking up…" : "Lookup"}
           </button>
