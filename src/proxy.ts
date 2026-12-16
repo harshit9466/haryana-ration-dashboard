@@ -7,7 +7,9 @@ import type { NextRequest } from "next/server";
  *
  * - ADMIN_PASSWORD **blank/unset → site fully open** (current state). Set the env
  *   var on Railway later → auth on, no code change needed.
- * - `/api/cron/poll` and `/api/health` are always exempt (see config.matcher).
+ * - `/api/cron/poll`, `/api/alexa/*` and `/api/health` are always exempt (see
+ *   config.matcher) — `/api/cron/poll` and `/api/alexa/status` check their own Bearer secret,
+ *   `/api/alexa/skill` checks Amazon's request signature.
  */
 export function proxy(request: NextRequest) {
   const password = process.env.ADMIN_PASSWORD ?? "";
@@ -37,8 +39,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // sab kuch chhod ke: cron endpoint, health check (Railway), next internals, favicon
+  // sab kuch chhod ke: cron endpoint, Alexa endpoint, health check (Railway), next internals, favicon
   matcher: [
-    "/((?!api/cron/poll|api/health|_next/static|_next/image|favicon.ico).*)",
+    "/((?!api/cron/poll|api/alexa/|api/health|_next/static|_next/image|favicon.ico).*)",
   ],
 };

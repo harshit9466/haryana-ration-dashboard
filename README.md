@@ -35,7 +35,7 @@ Zaroori commands:
 | `npm run build` / `npm start` | Production build / run |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm test` | Theme contrast + theme script tests (Node 22.18+) |
+| `npm test` | All tests: themes and Alexa (Node 22.18+) |
 | `npm run db:migrate` | Nayi migration banao + apply (dev) |
 | `npm run db:deploy` | Pending migrations apply (prod/CI) |
 | `npm run db:studio` | Prisma Studio |

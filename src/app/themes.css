@@ -1,6 +1,6 @@
 /*
  * The colour themes, and the only place a colour is written. globals.css maps these tokens to Tailwind names and
- * src/lib/theme.ts puts the chosen id on <html>. test/themes.test.mjs checks the contrast of every theme.
+ * src/lib/theme.ts puts the chosen id on <html>. tests/themes.test.mjs checks the contrast of every theme.
  * --image-backdrop stays white everywhere: it sits behind the govt captcha image, which is drawn for white.
  */
 

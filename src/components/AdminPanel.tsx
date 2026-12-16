@@ -14,6 +14,7 @@ type Shop = {
   distCode: string;
   pollEnabled: boolean;
   reportTimes: string[];
+  aliases: string[];
   reportsSent: string[];
   today: {
     openedAt: string | null;
@@ -227,10 +228,13 @@ function ShopRow({
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [times, setTimes] = useState<string[]>(shop.reportTimes);
+  const [aliasText, setAliasText] = useState(shop.aliases.join(", "));
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  async function patch(body: Record<string, unknown>) {
+  async function patch(body: Record<string, unknown>): Promise<boolean> {
     setBusy(true);
-    await fetch("/api/admin/config", {
+    setSaveError(null);
+    const res = await fetch("/api/admin/config", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -239,11 +243,18 @@ function ShopRow({
         distCode: shop.distCode,
         pollEnabled: shop.pollEnabled,
         reportTimes: shop.reportTimes,
+        aliases: shop.aliases,
         ...body,
       }),
     });
+    const json = await res.json().catch(() => null);
     setBusy(false);
+    if (!res.ok || !json?.ok) {
+      setSaveError(json?.error ?? `Save failed (HTTP ${res.status})`);
+      return false;
+    }
     onChanged();
+    return true;
   }
 
   async function remove() {
@@ -269,6 +280,11 @@ function ShopRow({
             <span className="font-mono text-xs text-muted">{shop.fpsId}</span>
           </div>
           <div className="text-xs text-accent">{status}</div>
+          <div className="text-xs text-muted">
+            {shop.aliases.length
+              ? `Alexa names: ${shop.aliases.join(", ")}`
+              : "no Alexa name yet"}
+          </div>
           <div className="text-xs text-muted">
             {shop.reportTimes.length
               ? `own report times: ${shop.reportTimes.join(", ")}`
@@ -311,6 +327,19 @@ function ShopRow({
 
       {editing && (
         <div className="mt-3 rounded-md border border-border bg-background p-3">
+          <label className="mb-1 block text-xs font-medium">
+            Alexa names (comma separated, up to 5)
+          </label>
+          <input
+            type="text"
+            value={aliasText}
+            onChange={(e) => setAliasText(e.target.value)}
+            placeholder="Ramesh wali, mandir wali"
+            className="mb-1 w-full rounded-md border border-input-border bg-input px-2 py-1 text-sm"
+          />
+          <p className="mb-3 text-xs text-muted">
+            Say one of these to Alexa: &quot;Ramesh wali dukaan khuli hai kya&quot;.
+          </p>
           <p className="mb-2 text-xs text-muted">
             Leave empty to keep this shop in the combined global report. Add times
             to get a separate email for just this shop instead.
@@ -320,13 +349,21 @@ function ShopRow({
             type="button"
             disabled={busy}
             onClick={async () => {
-              await patch({ reportTimes: times });
-              setEditing(false);
+              const aliases = aliasText
+                .split(",")
+                .map((a) => a.trim())
+                .filter(Boolean);
+              if (await patch({ reportTimes: times, aliases })) {
+                setEditing(false);
+              }
             }}
             className="mt-3 rounded-md bg-accent-fill px-3 py-2 text-xs font-medium text-on-fill disabled:opacity-50"
           >
             Save
           </button>
+          {saveError && (
+            <p className="mt-2 text-xs text-danger">{saveError}</p>
+          )}
         </div>
       )}
     </li>

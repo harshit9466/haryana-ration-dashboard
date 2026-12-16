@@ -1,0 +1,11 @@
+{
+  "name": "ration-status-skill",
+  "version": "1.0.0",
+  "description": "Alexa skill: today's ration shop status from the Haryana Ration Dashboard",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
+  }
+}
